@@ -1,314 +1,43 @@
 
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+@import "tailwindcss";
 
 :root {
-  font-family: "Inter", "Segoe UI", Arial, sans-serif;
-
-  --primary: #6366f1;
-  --primary-hover: #4f46e5;
-  --secondary: #8b5cf6;
-
-  --background: #f5f7ff;
+  --bg: #f8fafc;
   --surface: #ffffff;
-  --text: #1e293b;
+  --text: #0f172a;
   --muted: #64748b;
+  --primary: #0ea5e9;
+  --primary-contrast: #ffffff;
   --border: #e2e8f0;
-
-  --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  --radius: 0.75rem;
 }
 
 [data-theme="dark"] {
-  --background: #111827;
-  --surface: #1f2937;
-  --text: #f1f5f9;
+  --bg: #0b1220;
+  --surface: #131c2e;
+  --text: #e2e8f0;
   --muted: #94a3b8;
-  --border: #374151;
+  --primary: #38bdf8;
+  --primary-contrast: #06202e;
+  --border: #243049;
+}
 
-  --shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-contrast: var(--primary-contrast);
+  --color-line: var(--border);
+  --radius-card: var(--radius);
+  --font-sans: "Inter", system-ui, sans-serif;
 }
 
 body {
-  min-width: 320px;
-  min-height: 100vh;
-  background: var(--background);
-  color: var(--text);
-  transition: background 0.3s ease, color 0.3s ease;
-  line-height: 1.6;
+  @apply bg-bg text-fg font-sans antialiased;
 }
 
-button,
-input {
-  font: inherit;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-/* =========================
-   2. MAIN CONTAINER
-========================= */
-
-.app-container {
-  min-height: 100vh;
-}
-
-.content {
-  width: min(1100px, 92%);
-  margin: 40px auto;
-  min-height: 65vh;
-}
-
-/* =========================
-   3. NAVIGATION BAR
-========================= */
-
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
-
-  padding: 18px 6%;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  box-shadow: var(--shadow);
-}
-
-.navbar h2 {
-  font-size: 25px;
-  font-weight: 800;
-  letter-spacing: -1px;
-
-  background: linear-gradient(135deg, #6366f1, #a855f7);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.nav-links a {
-  color: var(--muted);
-  font-weight: 600;
-  font-size: 14px;
-  padding: 9px 12px;
-  border-radius: 8px;
-  transition: 0.2s ease;
-}
-
-.nav-links a:hover {
-  color: var(--primary);
-  background: rgba(99, 102, 241, 0.1);
-}
-
-/* =========================
-   4. HEADINGS & TEXT
-========================= */
-
-h1 {
-  font-size: clamp(28px, 4vw, 38px);
-  font-weight: 800;
-  letter-spacing: -1px;
-  margin-bottom: 15px;
-}
-
-h2 {
-  margin-bottom: 12px;
-}
-
-p {
-  color: var(--muted);
-  margin-bottom: 12px;
-}
-
-/* =========================
-   5. BUTTONS
-========================= */
-
-button {
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
-  color: white;
-
-  border: none;
-  border-radius: 9px;
-
-  padding: 10px 18px;
-  font-weight: 600;
-  cursor: pointer;
-
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3);
-}
-
-button:active {
-  transform: translateY(0);
-}
-
-/* =========================
-   6. INPUT FIELDS
-========================= */
-
-input {
-  width: 100%;
-  max-width: 400px;
-
-  padding: 12px 15px;
-  margin: 12px 0;
-
-  color: var(--text);
-  background: var(--surface);
-
-  border: 1px solid var(--border);
-  border-radius: 9px;
-
-  outline: none;
-  transition: border 0.2s ease, box-shadow 0.2s ease;
-}
-
-input:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
-}
-
-input::placeholder {
-  color: var(--muted);
-}
-
-/* =========================
-   7. USER CARDS
-========================= */
-
-.user-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 22px;
-  margin-top: 25px;
-}
-
-.user-card {
-  background: var(--surface);
-  padding: 25px;
-  border-radius: 15px;
-
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.user-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 30px rgba(99, 102, 241, 0.12);
-}
-
-.user-card h3 {
-  font-size: 20px;
-  margin-bottom: 8px;
-}
-
-.user-card a {
-  display: inline-block;
-  color: var(--primary);
-  font-weight: 700;
-  margin-top: 12px;
-}
-
-.user-card a:hover {
-  text-decoration: underline;
-}
-
-/* =========================
-   8. FORMS
-========================= */
-
-form {
-  max-width: 420px;
-  margin-top: 25px;
-  padding: 28px;
-
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  box-shadow: var(--shadow);
-}
-
-form input {
-  max-width: 100%;
-}
-
-form button {
-  width: 100%;
-  margin-top: 10px;
-}
-
-/* =========================
-   9. LINKS
-========================= */
-
-main a:not(.user-card a) {
-  transition: color 0.2s ease;
-}
-
-main a:hover {
-  color: var(--secondary);
-}
-
-/* =========================
-   10. RESPONSIVE DESIGN
-========================= */
-
-@media (max-width: 650px) {
-  .navbar {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .nav-links {
-    width: 100%;
-    gap: 5px;
-  }
-
-  .nav-links a {
-    padding: 8px;
-  }
-
-  .content {
-    margin: 25px auto;
-  }
-
-  .user-list {
-    grid-template-columns: 1fr;
-  }
-
-  form {
-    padding: 20px;
-  }
-}
-
-/* =========================
-   11. ACCESSIBILITY
-========================= */
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible {
-  outline: 3px solid var(--secondary);
-  outline-offset: 3px;
+* {
+  box-sizing: border-box;
 }
