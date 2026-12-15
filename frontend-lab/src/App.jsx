@@ -1,39 +1,30 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import Layout from "./components/Layout";
-import ProtectedRoute from "./components/ProtectedRoute";
+import { lazy, Suspense } from "react";
+import { Routes, Route } from "react-router-dom";
+import Layout from "./components/Layout.jsx";
 
-import Home from "./pages/Home";
-import Users from "./pages/Users";
-import UserDetail from "./pages/UserDetail";
-import Login from "./pages/Login";
-import Profile from "./pages/Profile";
-import NotFound from "./pages/NotFound";
+const Home = lazy(() => import("./pages/Home.jsx"));
+const Users = lazy(() => import("./pages/Users.jsx"));
+const UserDetail = lazy(() => import("./pages/UserDetail.jsx"));
+const Login = lazy(() => import("./pages/Login.jsx"));
+const NotFound = lazy(() => import("./pages/NotFound.jsx"));
 
-function App() {
+function PageSpinner() {
+  return <p role="status" className="p-8">Loading...</p>;
+}
+
+export default function App() {
   return (
-    <BrowserRouter>
+    <Suspense fallback={<PageSpinner />}>
       <Routes>
-        <Route path="/" element={<Layout />}>
+        <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="users" element={<Users />} />
           <Route path="users/:id" element={<UserDetail />} />
           <Route path="login" element={<Login />} />
-
-          <Route
-            path="profile"
-            element={
-              <ProtectedRoute>
-                <Profile />
-              </ProtectedRoute>
-            }
-          />
-
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
-    </BrowserRouter>
+    </Suspense>
   );
 }
-
-export default App;

@@ -22,8 +22,12 @@ function Layout() {
           </Link>
 
           <NavLink to="/" className={linkClass}>Home</NavLink>
-          <NavLink to="/users" className={linkClass}>Users</NavLink>
-
+<NavLink
+  to="/users"
+  onMouseEnter={() => import("../pages/Users.jsx")}
+>
+  Users
+</NavLink>
           {user ? (
             <>
               <NavLink to="/profile" className={linkClass}>Profile</NavLink>
