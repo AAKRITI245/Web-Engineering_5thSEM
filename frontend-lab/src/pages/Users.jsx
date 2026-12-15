@@ -29,13 +29,13 @@ function Users() {
       .includes(search.toLowerCase())
   );
 
-  if (isPending) {
-    return (
-      <section className="p-8 text-center text-muted">
-        Loading users...
-      </section>
-    );
-  }
+ if (isPending) {
+  return (
+    <section className="flex min-h-[300px] items-center justify-center p-8 text-center text-muted">
+      Loading users...
+    </section>
+  );
+}
 
   if (isError) {
     return (
